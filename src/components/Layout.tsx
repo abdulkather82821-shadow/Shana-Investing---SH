@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
+import { GameProvider } from '../game/GameContext.js';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { useApp } from '../state/AppContext.js';
 
@@ -13,8 +14,16 @@ export function Logo({ light = false }: { light?: boolean }) {
   );
 }
 
+const PLAY = [
+  ['/app/play', 'Trading floor', '◈'],
+  ['/app/play/trade', 'Trade', '⇅'],
+  ['/app/play/missions', 'Missions', '★'],
+  ['/app/play/doctor', 'Game doctor', '✚'],
+  ['/app/play/modes', 'Play modes', '⚔'],
+] as const;
+
 const NAV = [
-  ['/app', 'Dashboard', '▦'],
+  ['/app', 'Money dashboard', '▦'],
   ['/app/advisor', 'Money guide', '✦'],
   ['/app/research', 'Research', '⌕'],
   ['/app/portfolio', 'Portfolio doctor', '◔'],
@@ -27,7 +36,7 @@ const NAV = [
 
 export const Disclosure = () => (
   <p className="text-xs leading-relaxed text-slate-500">
-    Shana Investing is an education, research and decision-support tool. It is <strong>not</strong> a SEBI-registered Investment Adviser or Research Analyst, does not execute trades and earns no commission.
+    Shana Investing is an education, research and decision-support tool. It is <strong>not</strong> a SEBI-registered Investment Adviser or Research Analyst, does not execute real trades and earns no commission. The game uses an invented market and virtual money.
     Investments are subject to market risks; past performance does not indicate future returns.{' '}
     <Link className="link" to="/disclosures">Disclosures</Link> · <Link className="link" to="/privacy">Privacy</Link>
   </p>
@@ -45,8 +54,8 @@ export default function Layout() {
 
   const nav = (
     <nav aria-label="Main" className="space-y-1">
-      {NAV.map(([to, label, icon]) => (
-        <NavLink key={to} to={to} end={to === '/app'} className={({ isActive }) => `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium ${isActive ? 'bg-white/10 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white'}`}>
+      {[...PLAY, ...NAV].map(([to, label, icon]) => (
+        <NavLink key={to} to={to} end={to === '/app' || to === '/app/play'} className={({ isActive }) => `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium ${isActive ? 'bg-white/10 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white'}`}>
           <span aria-hidden className="w-4 text-center text-gold">{icon}</span>
           {label}
         </NavLink>
@@ -83,7 +92,11 @@ export default function Layout() {
         )}
         {saveError && <div role="alert" className="bg-red-600 px-4 py-2 text-center text-sm text-white">{saveError}</div>}
         <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-8">
-          <Outlet />
+          <GameProvider>
+            <Suspense fallback={<p className="text-slate-500">Loading…</p>}>
+              <Outlet />
+            </Suspense>
+          </GameProvider>
           <footer className="mt-10 border-t border-slate-200 pt-4"><Disclosure /></footer>
         </main>
       </div>

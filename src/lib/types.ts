@@ -97,6 +97,7 @@ export interface UserData {
   chat: ChatMessage[];
   lessonsDone: string[];
   consents: Consent[];
+  game?: import('../game/state.js').GameData;
   isDemo?: boolean;
 }
 

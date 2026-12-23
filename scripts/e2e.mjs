@@ -55,7 +55,7 @@ const pass = 'e2e-passphrase-42';
 
 await step('landing page', async () => {
   await page.goto(BASE);
-  await page.getByRole('heading', { name: /Protect first/ }).waitFor();
+  await page.getByRole('heading', { name: /Play the market/ }).waitFor();
   await shot('01-landing');
 });
 await step('protected routes redirect to sign in', async () => {
@@ -158,12 +158,12 @@ await step('risk analyser', async () => {
   expect((await text()).includes('Very high'), 'risk level missing');
   await shot('06-risk');
 });
-await step('all ten calculators render finite results', async () => {
+await step('all sixteen tools render finite results', async () => {
   await nav('Calculators');
-  for (const tab of ['SIP', 'Lump sum', 'Compound interest', 'Inflation-adjusted', 'CAGR', 'XIRR', 'Loan EMI', 'Emergency fund', 'Retirement', 'Goal planner']) {
+  for (const tab of ['SIP', 'Lump sum', 'Compound interest', 'Inflation-adjusted', 'CAGR', 'XIRR', 'Loan EMI', 'Emergency fund', 'Retirement', 'Goal planner', 'Risk / reward', 'Portfolio return', 'Drawdown', 'Allocation', 'Compare companies', 'Valuation']) {
     await page.getByRole('button', { name: tab, exact: true }).click();
     const body = await text();
-    expect(body.includes('Illustration') && !/NaN|Infinity|undefined/.test(body), `${tab} broken`);
+    expect((body.includes('Illustration') || body.includes('Compare two game companies')) && !/NaN|Infinity|undefined/.test(body), `${tab} broken`);
   }
   await page.getByRole('button', { name: 'Loan EMI' }).click();
   await page.getByLabel('Tenure').fill('1');
@@ -191,6 +191,72 @@ await step('mistake recovery plan', async () => {
   expect((await text()).includes('100%'), 'recovery maths');
   await shot('08-recovery');
 });
+await step('game: trade, ledger, order rules, clock', async () => {
+  await nav('Trading floor');
+  await page.getByText('SIMULATED MARKET.').waitFor();
+  await nav('Trade');
+  await page.getByRole('button', { name: 'Market closed' }).waitFor();
+  await page.getByRole('button', { name: 'Open market' }).click();
+  await page.getByLabel('Quantity').fill('5');
+  await page.getByRole('button', { name: 'Place buy order' }).dblclick();
+  await page.getByText(/Order submitted|identical/).waitFor();
+  expect((await page.locator('table tbody tr').count()) === 1, 'double click placed two orders');
+  await page.getByRole('tab', { name: 'Cash ledger' }).click();
+  expect((await text()).includes('Buy 5 NILGIRI'), 'ledger entry missing');
+  await page.getByLabel('Quantity').fill('100000');
+  await page.getByRole('button', { name: 'Place buy order' }).click();
+  await page.getByText(/Not enough available virtual cash/).waitFor();
+  await page.getByRole('button', { name: '☆ Watch' }).click();
+  await page.getByRole('button', { name: '▶ Play' }).click();
+  const before = await page.getByTestId('status').locator('..').innerText();
+  await page.waitForTimeout(2500);
+  await page.getByRole('button', { name: '❚❚ Pause' }).click();
+  expect(before !== (await page.getByTestId('status').locator('..').innerText()), 'clock did not move');
+  await shot('12-trade', false);
+});
+await step('game: saved progress survives a reload-free sign-out and sign-in', async () => {
+  await page.getByRole('button', { name: /Sign out/ }).click();
+  await page.goto(`${BASE}/signin`);
+  await page.getByLabel('Email').fill(email);
+  await page.getByLabel('Passphrase').fill(pass);
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await nav('Trading floor');
+  await page.getByRole('cell', { name: 'NILGIRI' }).waitFor().catch(async (e) => { console.log(await text()); throw e; });
+});
+await step('game: connection loss disables trading', async () => {
+  await nav('Play modes');
+  await page.getByText(/Live market mode: locked/i).waitFor();
+  await page.getByRole('button', { name: 'Disconnect price feed' }).click();
+  await nav('Trade');
+  await page.getByRole('button', { name: 'Feed disconnected' }).waitFor();
+  expect((await text()).includes('Last valid update'), 'last update time missing');
+  await nav('Play modes');
+  await page.getByRole('button', { name: 'Reconnect price feed' }).click();
+});
+await step('game: sessions, missions, doctor, score verification, crisis mode', async () => {
+  await nav('Trading floor');
+  await page.getByRole('button', { name: 'Skip to close' }).click();
+  for (let i = 0; i < 6; i++) await page.getByRole('button', { name: 'Skip a day' }).click();
+  await shot('13-floor');
+  await nav('Missions');
+  await page.getByText('✓ First small step').waitFor().catch(async (e) => { console.log(await text()); throw e; });
+  await shot('14-missions', false);
+  await nav('Game doctor');
+  await page.getByText(/Source: Shana simulated market/).waitFor();
+  await nav('Play modes');
+  const code = await page.getByLabel('My result code').inputValue();
+  await page.getByLabel('Friend’s result code').fill(code);
+  await page.getByRole('button', { name: 'Verify and add' }).click();
+  await page.getByRole('cell', { name: 'Ravi Kumar' }).waitFor();
+  await page.getByLabel('Friend’s result code').fill('SHANA1.garbage');
+  await page.getByRole('button', { name: 'Verify and add' }).click();
+  await page.getByText(/damaged/).waitFor();
+  await page.locator('li', { hasText: 'Sudden market crash' }).getByRole('button', { name: 'Start' }).click();
+  await page.getByText('Hypothetical scenario.').waitFor();
+  expect((await text()).includes('₹1,00,000'), 'crisis account not fresh');
+  await page.getByLabel('Account').selectOption('career');
+  await shot('15-modes', false);
+});
 await step('settings: export, then delete account', async () => {
   await nav('Profile & settings');
   const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export my data' }).click()]);
@@ -198,7 +264,7 @@ await step('settings: export, then delete account', async () => {
   expect(exported.holdings.length === 3 && exported.consents.length >= 1, 'export incomplete');
   await page.getByLabel('Type "DELETE" to confirm').fill('DELETE');
   await page.getByRole('button', { name: 'Delete everything' }).click();
-  await page.getByRole('heading', { name: /Protect first/ }).waitFor();
+  await page.getByRole('heading', { name: /Play the market/ }).waitFor();
   expect((await page.evaluate(() => localStorage.length)) === 0, 'storage not cleared');
 });
 await step('demo mode is labelled synthetic', async () => {
@@ -215,7 +281,7 @@ await step('mobile layout has no horizontal overflow', async () => {
   };
   await check('dashboard');
   await shot('10-mobile-dashboard', false);
-  for (const label of ['Money guide', 'Research', 'Portfolio doctor', 'Risk analyser', 'Calculators', 'Learning centre', 'Mistake recovery', 'Profile & settings']) {
+  for (const label of ['Trading floor', 'Trade', 'Missions', 'Game doctor', 'Play modes', 'Money guide', 'Research', 'Portfolio doctor', 'Risk analyser', 'Calculators', 'Learning centre', 'Mistake recovery', 'Profile & settings']) {
     await page.getByRole('button', { name: 'Menu' }).click();
     await nav(label);
     await check(label);

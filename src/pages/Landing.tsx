@@ -3,6 +3,8 @@ import { Disclosure, Logo } from '../components/Layout.js';
 import { useApp } from '../state/AppContext.js';
 
 const FEATURES = [
+  ['Trade without risking a rupee', 'Market, limit and stop orders with spreads, slippage and charges, in a clearly labelled simulated market.'],
+  ['Crisis simulator and challenges', 'Hypothetical crashes, rate shocks and frozen markets. Compare replay-verified scores with friends.'],
   ['Know where you stand', 'A transparent financial health check: emergency fund, debt, surplus and protection — every point explained.'],
   ['Ask, without jargon', 'A money guide that asks before it suggests, explains risks, and calls out “double your money” claims.'],
   ['Portfolio doctor', 'Spot concentration, overlapping funds, high fees and money that may be needed too soon.'],
@@ -36,10 +38,10 @@ export default function Landing() {
         </header>
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-20 pt-10 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:pt-16">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-gold">For India’s first-time investors</p>
-            <h1 className="mt-4 text-4xl font-extrabold leading-tight sm:text-5xl">Protect first. Then grow — even from ₹100.</h1>
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-gold">A market strategy game for India’s first-time investors</p>
+            <h1 className="mt-4 text-4xl font-extrabold leading-tight sm:text-5xl">Play the market. Master the money. Understand the risk.</h1>
             <p className="mt-5 max-w-xl text-lg text-slate-300">
-              Shana Investing helps you understand your money, avoid expensive mistakes and plan goals at your pace. No hot tips. No guaranteed-return promises.
+              Start with ₹1,00,000 of virtual cash in an invented market, survive crashes, finish missions and level up. Then use the money tools for your real life. No hot tips, no real trading, no live exchange data.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/signup" className="btn btn-primary px-6 py-3 text-base">Start your health check</Link>

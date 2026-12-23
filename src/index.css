@@ -13,6 +13,8 @@
   --color-gold: #c9a864;
   --color-gold-light: #ead9ae;
   --color-ivory: #f7f6f2;
+  --color-up: #34c59a;
+  --color-down: #f0616d;
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Manrope Variable', 'Inter Variable', sans-serif;
 }
@@ -25,4 +27,17 @@ h1, h2, h3, h4 { @apply font-display tracking-tight; }
 .btn-primary { @apply bg-emerald-brand text-white hover:bg-emerald-dark; }
 .btn-secondary { @apply border border-slate-300 bg-white text-navy-900 hover:border-navy-700; }
 .btn-danger { @apply border border-red-200 bg-white text-red-700 hover:bg-red-50; }
+.terminal { @apply -mx-4 -mt-6 min-h-screen bg-navy-950 px-4 py-5 text-slate-200 sm:-mx-6 sm:px-6 lg:-mt-8 lg:rounded-b-2xl; }
+.panel { @apply min-w-0 rounded-xl border border-navy-700/70 bg-navy-900 p-4; }
+.gbtn { @apply inline-flex cursor-pointer items-center justify-center rounded-md border border-navy-700 bg-navy-800 px-3 py-1.5 text-xs font-semibold text-slate-100 hover:border-gold disabled:cursor-not-allowed disabled:opacity-40; }
+.gbtn-go { @apply border-emerald-brand bg-emerald-brand text-white; }
+.gbtn-stop { @apply border-red-600 bg-red-600 text-white; }
+.field { @apply block w-full rounded-md border border-navy-700 bg-navy-950 px-2 py-1.5 text-sm text-white outline-none focus:border-gold; }
+.flabel { @apply mb-2 block text-xs text-slate-400; }
+.flabel .field { @apply mt-1; }
+.chip { @apply inline-block rounded border border-gold/40 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-gold-light; }
+.glink { @apply font-semibold text-gold-light hover:underline; }
+.gtable { @apply w-full text-left text-xs tabular-nums; }
+.gtable th { @apply px-2 py-1 font-medium whitespace-nowrap text-slate-400; }
+.gtable td { @apply border-t border-navy-700/60 px-2 py-1.5 whitespace-nowrap; }
 .link { @apply font-medium text-emerald-dark underline underline-offset-2; }

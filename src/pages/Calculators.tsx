@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router';
 import { Card, Notice, NumberField, PageHeader, SelectField, Stat, TextField, YearBars } from '../components/ui.js';
 import * as f from '../lib/finance.js';
 import { inr, pct, today } from '../lib/format.js';
+import { Allocation, Compare, Drawdown, PortfolioReturn, RiskReward, Valuation } from './MarketTools.js';
 
 /** Runs a calculation and shows a friendly message instead of NaN for impossible inputs. */
 function Safe({ calc }: { calc: () => ReactNode }) {
@@ -171,7 +172,7 @@ function Goal() {
   );
 }
 
-const CALCS = { sip: ['SIP', Sip], lumpsum: ['Lump sum', LumpSum], compound: ['Compound interest', Compound], real: ['Inflation-adjusted', Real], cagr: ['CAGR', Cagr], xirr: ['XIRR', Xirr], emi: ['Loan EMI', Emi], emergency: ['Emergency fund', Emergency], retirement: ['Retirement', Retirement], goal: ['Goal planner', Goal] } as const;
+const CALCS = { sip: ['SIP', Sip], lumpsum: ['Lump sum', LumpSum], compound: ['Compound interest', Compound], real: ['Inflation-adjusted', Real], cagr: ['CAGR', Cagr], xirr: ['XIRR', Xirr], emi: ['Loan EMI', Emi], emergency: ['Emergency fund', Emergency], retirement: ['Retirement', Retirement], goal: ['Goal planner', Goal], riskreward: ['Risk / reward', RiskReward], portfolio: ['Portfolio return', PortfolioReturn], drawdown: ['Drawdown', Drawdown], allocation: ['Allocation', Allocation], compare: ['Compare companies', Compare], valuation: ['Valuation', Valuation] } as const;
 
 export default function Calculators() {
   const [params, setParams] = useSearchParams();

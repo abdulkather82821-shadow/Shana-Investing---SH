@@ -1,4 +1,4 @@
-import { Component, type ReactNode } from 'react';
+import { Component, lazy, type ReactNode } from 'react';
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router';
 import Layout from './components/Layout.js';
 import { useApp } from './state/AppContext.js';
@@ -16,6 +16,12 @@ import Learn from './pages/Learn.js';
 import Recovery from './pages/Recovery.js';
 import Settings from './pages/Settings.js';
 import { Disclosures, Privacy } from './pages/Legal.js';
+
+const Hub = lazy(() => import('./pages/game/Hub.js'));
+const Trade = lazy(() => import('./pages/game/Trade.js'));
+const Missions = lazy(() => import('./pages/game/Missions.js'));
+const GameDoctor = lazy(() => import('./pages/game/Doctor.js'));
+const Modes = lazy(() => import('./pages/game/Modes.js'));
 
 class ErrorBoundary extends Component<{ children: ReactNode }, { error: boolean }> {
   state = { error: false };
@@ -48,7 +54,7 @@ function Protected({ children }: { children: ReactNode }) {
 export default function App() {
   const { pathname } = useLocation();
   return (
-    <ErrorBoundary key={pathname}>
+    <ErrorBoundary key={pathname.startsWith('/app') ? '/app' : pathname}>
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/signin" element={<Auth mode="signin" />} />
@@ -58,6 +64,11 @@ export default function App() {
         <Route path="/disclosures" element={<Disclosures />} />
         <Route path="/app" element={<Protected><Layout /></Protected>}>
           <Route index element={<Dashboard />} />
+          <Route path="play" element={<Hub />} />
+          <Route path="play/trade" element={<Trade />} />
+          <Route path="play/missions" element={<Missions />} />
+          <Route path="play/doctor" element={<GameDoctor />} />
+          <Route path="play/modes" element={<Modes />} />
           <Route path="advisor" element={<Advisor />} />
           <Route path="research" element={<Research />} />
           <Route path="portfolio" element={<Portfolio />} />
