@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/manrope';
+
+@theme {
+  --color-navy-950: #07111f;
+  --color-navy-900: #0b1b33;
+  --color-navy-800: #13284a;
+  --color-navy-700: #1f3a63;
+  --color-emerald-brand: #0f8a62;
+  --color-emerald-dark: #0b6e4e;
+  --color-emerald-light: #34c59a;
+  --color-gold: #c9a864;
+  --color-gold-light: #ead9ae;
+  --color-ivory: #f7f6f2;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Manrope Variable', 'Inter Variable', sans-serif;
+}
+
+body { @apply bg-ivory text-navy-900 font-sans antialiased; }
+h1, h2, h3, h4 { @apply font-display tracking-tight; }
+.input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-navy-900 outline-none focus:border-emerald-brand focus:ring-2 focus:ring-emerald-brand/20; }
+.label { @apply mb-1 block text-sm font-medium text-slate-700; }
+.btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
+.btn-primary { @apply bg-emerald-brand text-white hover:bg-emerald-dark; }
+.btn-secondary { @apply border border-slate-300 bg-white text-navy-900 hover:border-navy-700; }
+.btn-danger { @apply border border-red-200 bg-white text-red-700 hover:bg-red-50; }
+.link { @apply font-medium text-emerald-dark underline underline-offset-2; }
